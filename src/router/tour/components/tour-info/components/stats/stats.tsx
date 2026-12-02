@@ -5,7 +5,7 @@ interface StatsProps {
   tour: Tour;
 }
 
-export function Stats({ tour }: StatsProps): JSX.Element {
+export function Stats({ tour }: StatsProps) {
   const stats = getStats(tour);
 
   return (

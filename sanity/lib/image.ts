@@ -1,5 +1,5 @@
 import { ENV } from '@platform/env';
-import createImageUrlBuilder from '@sanity/image-url';
+import { createImageUrlBuilder } from '@sanity/image-url';
 import type { Image } from 'sanity';
 
 const imageBuilder = createImageUrlBuilder({

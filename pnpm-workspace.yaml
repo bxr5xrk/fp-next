@@ -1,0 +1,17 @@
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+
+# This plugin still declares Sanity 3, but uses the Studio APIs available in Sanity 6.
+peerDependencyRules:
+  allowedVersions:
+    'sanity-plugin-vercel-deploy@4.0.0>sanity': '6'
+
+# Temporary overrides for security fixes in Sanity's Studio and CLI dependencies.
+overrides:
+  'prismjs@<1.30.0': '^1.30.0'
+  '@vercel/frameworks>js-yaml': '~3.15.2'
+  '@vercel/frameworks>smol-toml': '^1.9.0'
+  '@oclif/core>minimatch': '^11.0.8'
+  'tar@<8.0.2': '^8.0.2'
+  '@module-federation/dts-plugin>ws': '^8.23.0'

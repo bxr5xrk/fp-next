@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
-export function ScrollToUp(): JSX.Element {
+export function ScrollToUp() {
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   function onScroll() {

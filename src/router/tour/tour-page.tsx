@@ -5,7 +5,7 @@ interface TourPageProps {
   slug: string;
 }
 
-export function TourPage({ slug }: TourPageProps): JSX.Element {
+export function TourPage({ slug }: TourPageProps) {
   return (
     <>
       <GoToHome />

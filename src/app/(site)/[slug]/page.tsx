@@ -1,15 +1,19 @@
 import sanity from '@/shared/lib/sanity';
 import { TourPage } from '@/router/tour';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = params;
+  const { slug } = await params;
+  const data = await getSEOData(slug);
 
-  const data = await getSEOData(decodeURIComponent(slug));
+  if (!data) {
+    notFound();
+  }
 
   return {
     metadataBase: new URL("https://fp.if.ua"),
@@ -31,11 +35,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function Page({ params }: Props) {
-
-  return (
-    <TourPage slug={decodeURIComponent(params.slug)} />
-  );
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  return <TourPage slug={slug} />;
 }
 
 interface Tour {
@@ -49,8 +51,8 @@ interface SEOData {
   }
 }
 
-async function getSEOData(slug: string): Promise<SEOData> {
-  const data = await sanity.fetch<SEOData>(`*[_type == "tour" && slug.current == $slug][0] {
+async function getSEOData(slug: string): Promise<SEOData | null> {
+  const data = await sanity.fetch<SEOData | null>(`*[_type == "tour" && slug.current == $slug][0] {
       title,
     }`, { slug });
 
@@ -58,7 +60,7 @@ async function getSEOData(slug: string): Promise<SEOData> {
 }
 
 export async function generateStaticParams(): Promise<Tour[]> {
-  const data = await sanity.fetch<Tour[]>(`*[_type == "tour"] {
+  const data = await sanity.fetch<Tour[]>(`*[_type == "tour" && defined(slug.current)] {
       "slug": slug.current
     }`);
 

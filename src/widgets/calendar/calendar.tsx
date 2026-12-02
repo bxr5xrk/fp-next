@@ -3,7 +3,7 @@ import { List } from './components/list';
 import { Tour } from './types';
 import { CalendarDialog } from './components/calendar-dialog';
 
-export async function Calendar(): Promise<JSX.Element> {
+export async function Calendar() {
   const tours = await getData();
 
   return (

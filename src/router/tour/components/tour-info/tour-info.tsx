@@ -2,6 +2,7 @@ import sanity from "@/shared/lib/sanity";
 import { Tour } from "./types";
 import { Stats } from "./components/stats";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import { PortableText } from "@portabletext/react";
 import { portableTextComponents } from "@/shared/lib/sanity/portable-components";
 import { ScrollToUp } from "@/shared/ui/scroll-to-up";
@@ -12,6 +13,10 @@ interface TourInfoProps {
 
 export async function TourInfo({ slug }: TourInfoProps) {
   const tour = await getData(slug);
+  if (!tour) {
+    notFound();
+  }
+
   const { title, attractions, images, content } = tour;
 
   return (
@@ -56,15 +61,15 @@ export async function TourInfo({ slug }: TourInfoProps) {
   );
 }
 
-async function getData(slug: string): Promise<Tour> {
-  const data = await sanity.fetch<Tour>(`*[_type == "tour" && slug.current == "${slug}"][0] {
+async function getData(slug: string): Promise<Tour | null> {
+  const data = await sanity.fetch<Tour | null>(`*[_type == "tour" && slug.current == $slug][0] {
     title,
     dates,
     "attractions": attractions[]->{name}.name,
     content,
       price,
     "images": images.additional[].asset->{url}.url
-  }`);
+  }`, { slug });
 
   return data;
 }

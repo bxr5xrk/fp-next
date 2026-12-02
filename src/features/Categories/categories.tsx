@@ -1,7 +1,7 @@
 import sanity from '@/shared/lib/sanity';
 import { CategoryList } from './components/category-list';
 
-export async function Categories(): Promise<JSX.Element> {
+export async function Categories() {
   const data = await getData();
 
   return (

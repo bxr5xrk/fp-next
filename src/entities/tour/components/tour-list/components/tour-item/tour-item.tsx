@@ -4,11 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Tour } from "@/entities/tour/types";
 
-interface TourItemProps extends Tour {
-
-}
-
-export function TourItem(props: TourItemProps): JSX.Element {
+export function TourItem(props: Tour) {
   const { slug, image, title, dates, categories } = props;
 
   return (

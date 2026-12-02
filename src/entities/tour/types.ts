@@ -20,6 +20,6 @@ export interface Tour {
 }
 
 export interface SortingValue {
-  type: string;
+  type: 'dates.start' | 'price.USD';
   order: string;
 }

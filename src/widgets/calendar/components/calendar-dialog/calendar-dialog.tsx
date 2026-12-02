@@ -5,9 +5,7 @@ import { Container } from "./components/container";
 import { Toggle } from "./components/toggle";
 import { PropsWithChildren, useState } from "react";
 
-interface CalendarDialogProps { }
-
-export function CalendarDialog(props: PropsWithChildren<CalendarDialogProps>): JSX.Element {
+export function CalendarDialog(props: PropsWithChildren) {
   const [show, setShow] = useState(false);
   const { children } = props;
 

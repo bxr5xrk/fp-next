@@ -1,21 +1,20 @@
 import { ENV } from "@platform/env";
-import { PortableTextReactComponents } from "@portabletext/react";
-import urlBuilder from "@sanity/image-url";
+import type { PortableTextBlockComponent, PortableTextReactComponents } from "@portabletext/react";
+import { createImageUrlBuilder } from "@sanity/image-url";
 import { cl } from "../cl";
 import Image from "next/image";
 
+const renderBlock: PortableTextBlockComponent = ({ children }) => (
+  <p className="text-gray-500 py-1">{children}</p>
+);
+
 export const portableTextComponents: Partial<PortableTextReactComponents> = {
-  block: (data) => {
-    return <p className="text-gray-500 py-1">{data.children}</p>;
-  }
-  , types: {
+  block: renderBlock,
+  types: {
     image: ({ value, isInline }) => {
-      // console.log(value);
-      const src = urlBuilder({
-        clientConfig: {
-          dataset: ENV.dataset,
-          projectId: ENV.projectId,
-        }
+      const src = createImageUrlBuilder({
+        dataset: ENV.dataset,
+        projectId: ENV.projectId,
       }).image(value).url();
 
       return (
