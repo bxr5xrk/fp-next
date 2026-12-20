@@ -11,6 +11,7 @@ import { vercelDeployTool } from 'sanity-plugin-vercel-deploy';
 
 import { schema } from './sanity/schema';
 import { ENV } from '@platform/env';
+import { withLegacyDeployMigration } from './sanity/lib/legacy-deploy-migration';
 
 export default defineConfig({
   basePath: '/studio',
@@ -18,6 +19,9 @@ export default defineConfig({
   dataset: ENV.dataset,
   // Add and edit the content schema in the './sanity/schema' folder
   schema,
+  tools: (tools) => tools.map((tool) =>
+    tool.name === 'vercel-deploy' ? withLegacyDeployMigration(tool) : tool,
+  ),
   plugins: [
     structureTool(),
     // Vision is a tool that lets you query your content with GROQ in the studio
